@@ -17,13 +17,13 @@ Blast Dasher is a fast paced, browser based arcade game where players control a 
   * Each Highscore must belong to exactly one USER.
 
 ## Entity-Relationship Diagram (ERD)
-![Blast Dasher ERD](./images/Blast-Dasher-ERD.png)
+![Blast Dasher ERD](./public/images/Blast-Dasher-ERD.png)
 
 This ERD shows the USER and Highscore entities, their attributes as well as how they are connected. It also shows that a user may have one highscore, while each highscore must belong to exactly one user.
 
 ## Relations
 
-![Blast Dasher Relations](./images/relationsDiagramComplete.png)
+![Blast Dasher Relations](./public/images/relationsDiagramComplete.png)
 
 This relational diagram shows how the USER and Highscore entities are organized into tables. Each table has its own primary key, and the Highscore table uses UserID as a foreign key to connect back to the USER table.
 
@@ -94,3 +94,45 @@ The following screenshot shows the result of SHOW TABLES,
 confirming that USER and Highscore were created properly.
 
 ![Created Tables](./database/screenshots/Table_Proof_SC.png)
+
+
+## Backend Setup
+
+For Assignment 6, I started implementing the backend for
+Blast Dasher using Node.js and Express. I also reorganized
+the project to separate the frontend and backend.
+
+### Project Structure
+
+The public folder contains the HTML, CSS, JavaScript,
+and images used for the frontend.
+
+The server folder contains the models and routes for
+the backend. The main index.js file initializes Express
+and starts the server.
+
+### Dependencies
+
+This project uses Express, dotenv, mysql2, and nodemon.
+
+### Running the Server
+
+1. Install Node.js.
+2. Open the project folder in VS Code.
+3. Run `npm install` in the terminal.
+4. Run `npm run dev` to start the server.
+5. Visit http://localhost:3000 to view the website.
+
+### User Model and Route
+
+I created a User model and a User route.
+
+The model currently contains sample user data and a
+getAllUsers() function.
+
+The route uses a GET request to call the model function
+and return the users as JSON.
+
+The endpoint can be accessed at:
+
+http://localhost:3000/user/getAllUsers

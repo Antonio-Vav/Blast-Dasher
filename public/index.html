@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blast Dasher</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/highscore.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a class="button" href="index.html">HOME</a></li>
+                <li><a class="button" href="login.html">LOGIN</a></li>
+                <li><a class="button" href="register.html">REGISTER</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h1>A Game About Dodging Attacks</h1>
+            <img class="game-banner"
+                 src="./images/BlastDasherImage.jpg"
+                 alt="Hexagon Dodging lasers"
+                 width="800px">
+        </section>
+
+        <section>
+            <h2>Submit Your Score</h2>
+
+            <form id="highscoreForm" class="index-form" action="#" method="POST">
+                <div>
+                    <label for="score">High Score: </label>
+                    <input type="number" id="score" name="score"
+                           placeholder="Enter score..." required>
+                </div>
+
+                <br>
+
+                <div>
+                    <input type="submit" value="Submit High Score">
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

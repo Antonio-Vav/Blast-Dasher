@@ -1,0 +1,21 @@
+
+{
+  "name": "blast-dasher",
+  "version": "1.0.0",
+  "description": "Blast Dasher backend setup for Assignment 6",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "mysql2": "^3.15.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "private": true
+}
