@@ -123,16 +123,17 @@ This project uses Express, dotenv, mysql2, and nodemon.
 4. Run `npm run dev` to start the server.
 5. Visit http://localhost:3000 to view the website.
 
-### User Model and Route
 
-I created a User model and a User route.
+## Database & API
 
-The model currently contains sample user data and a
-getAllUsers() function.
+Blast Dasher uses Node.js, Express, and MySQL to manage user accounts and high scores. Database connections use mysql2 and environment variables, while passwords are hashed using bcryptjs.
 
-The route uses a GET request to call the model function
-and return the users as JSON.
+### API Endpoints
 
-The endpoint can be accessed at:
+- `POST /user/register` - Creates a new user.
+- `POST /user/login` - Verifies user credentials.
+- `POST /highscore/create` - Saves a player's high score.
+- `GET /highscore/:id` - Retrieves a high score by its ID.
 
-http://localhost:3000/user/getAllUsers
+The backend separates routes and database models to keep the project organized and easier to maintain.
+

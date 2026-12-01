@@ -1,25 +1,51 @@
 
-const users = [
-    {
-        UserID: 1,
-        Username: "playerOne",
-        Email: "player1@example.com"
-    },
-    {
-        UserID: 2,
-        Username: "playerTwo",
-        Email: "player2@example.com"
-    },
-    {
-        UserID: 3,
-        Username: "playerThree",
-        Email: "player3@example.com"
-    }
-];
+const db = require("./db_connect");
+const bcrypt = require("bcryptjs");
 
-// Function to retrieve all users
-function getAllUsers() {
-    return users;
+// Register a new user
+async function register(username, email, password) {
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const [result] = await db.execute(
+        "INSERT INTO `USER` (Username, Email, `Password`) VALUES (?, ?, ?)",
+        [username, email, hashedPassword]
+    );
+
+    return {
+        UserID: result.insertId,
+        Username: username,
+        Email: email
+    };
 }
 
-module.exports = { getAllUsers };
+// Verify a user's login information
+async function login(username, password) {
+    const [rows] = await db.execute(
+        "SELECT UserID, Username, Email, `Password` FROM `USER` WHERE Username = ?",
+        [username]
+    );
+
+    if (rows.length === 0) {
+        return null;
+    }
+
+    const user = rows[0];
+
+    const passwordMatches = await bcrypt.compare(
+        password,
+        user.Password
+    );
+
+    if (!passwordMatches) {
+        return null;
+    }
+
+    return {
+        UserID: user.UserID,
+        Username: user.Username,
+        Email: user.Email
+    };
+}
+
+module.exports = { register, login };
+
